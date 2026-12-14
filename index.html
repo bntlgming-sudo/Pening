@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VotePulse | Malaysia Online Election Portal</title>
+<style>
+:root {
+  --navy:#10234B;
+  --blue:#3975C8;
+  --gold:#F4C542;
+  --bg:#F5F7FA;
+  --white:#FFFFFF;
+  --text:#18243A;
+  --muted:#718096;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  border-bottom:1px solid #e8edf3;
+}
+.logo {
+  font-size:25px;
+  font-weight:800;
+  color:var(--navy);
+}
+.logo span { color:var(--blue); }
+nav { display:flex; gap:18px; flex-wrap:wrap; }
+nav a {
+  text-decoration:none;
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+}
+nav a:hover { color:var(--blue); }
+.hero {
+  background:linear-gradient(120deg,#10234B,#164E9A);
+  color:white;
+  padding:65px 7%;
+}
+.hero small { color:#F4D778; font-weight:bold; }
+.hero h1 {
+  font-size:clamp(32px,5vw,54px);
+  max-width:650px;
+  margin:18px 0;
+}
+.hero p { color:#d9e5f5; max-width:600px; line-height:1.7; }
+button {
+  border:0;
+  border-radius:7px;
+  padding:13px 19px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.primary { background:var(--gold); color:var(--navy); }
+.secondary { background:white; color:var(--navy); }
+section { padding:45px 7%; }
+.section-title { color:var(--navy); margin-bottom:8px; }
+.muted { color:var(--muted); line-height:1.6; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+  margin-top:22px;
+}
+.card {
+  background:white;
+  border:1px solid #e7ebf1;
+  border-radius:12px;
+  padding:23px;
+}
+.card h3 { color:var(--navy); }
+.stat { font-size:28px; font-weight:bold; color:var(--blue); }
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #d7deea;
+  border-radius:7px;
+  margin:9px 0 15px;
+  background:white;
+}
+label { font-size:13px; font-weight:bold; }
+.action { width:100%; background:var(--navy); color:white; }
+.status {
+  display:inline-block;
+  background:#e8f5ed;
+  color:#176638;
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.party-logo {
+  width:55px;
+  height:55px;
+  border-radius:10px;
+  background:#edf2fa;
+  display:grid;
+  place-items:center;
+  color:var(--navy);
+  font-weight:bold;
+  margin-bottom:15px;
+}
+footer {
+  background:var(--navy);
+  color:white;
+  padding:30px 7%;
+  text-align:center;
+  line-height:1.8;
+}
+.hidden { display:none; }
+#message { margin-top:12px; font-size:13px; }
+@media(max-width:650px) {
+  header { align-items:flex-start; }
+  nav { gap:12px; }
+  .hero { padding:45px 6%; }
+  section { padding:35px 6%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Vote<span>Pulse</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#election">Election</a>
+    <a href="#parties">Parties</a>
+    <a href="#manifesto">Manifestos</a>
+    <a href="#verify">Verification</a>
+    <a href="#results">Results</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <small>LEMBAGA PILIHAN RAYA MALAYSIA</small>
+  <h1>Your Vote. Your Voice. Your Future.</h1>
+  <p>
+    Welcome to VotePulse, Malaysia's online election portal.
+    Discover political parties, explore manifestos and verify
+    your eligibility to participate in the election.
+  </p>
+  <p><span class="status">UPCOMING ELECTION</span></p>
+  <h2 id="countdown">Election countdown</h2>
+  <button class="primary" onclick="location.href='#verify'">
+    CHECK YOUR VOTER STATUS
+  </button>
+  <button class="secondary" onclick="location.href='#parties'">
+    VIEW POLITICAL PARTIES
+  </button>
+</section>
+
+<section id="election">
+  <h2 class="section-title">Election Overview</h2>
+  <p class="muted">Your central source for election information.</p>
+  <div class="grid">
+    <div class="card">
+      <p class="muted">Election Session</p>
+      <h3>General Election [confirm]</h3>
+    </div>
+    <div class="card">
+      <p class="muted">Election Status</p>
+      <h3 id="electionStatus">Upcoming</h3>
+    </div>
+    <div class="card">
+      <p class="muted">Registered Parties</p>
+      <div class="stat">0</div>
+    </div>
+  </div>
+</section>
+
+<section id="parties">
+  <h2 class="section-title">Political Parties</h2>
+  <p class="muted">Explore participating political parties.</p>
+  <div class="grid" id="partyList">
+    <div class="card">
+      <div class="party-logo">LOGO</div>
+      <h3>Party information pending</h3>
+      <p class="muted">Party information will appear after publication.</p>
+    </div>
+  </div>
+</section>
+
+<section id="manifesto">
+  <h2 class="section-title">Manifesto Comparison</h2>
+  <p class="muted">Compare published political party manifestos.</p>
+  <div class="card">
+    <label for="manifestoCategory">Comparison Category</label>
+    <select id="manifestoCategory">
+      <option>Economy</option>
+      <option>Education</option>
+      <option>Healthcare</option>
+      <option>Infrastructure</option>
+      <option>Digital Development</option>
+      <option>Youth Development</option>
+      <option>Public Welfare</option>
+      <option>National Security</option>
+      <option>Governance and Administration</option>
+    </select>
+    <p class="muted">Published manifesto information will be displayed here.</p>
+  </div>
+</section>
+
+<section id="verify">
+  <h2 class="section-title">Voter Verification</h2>
+  <p class="muted">
+    Verify your Roblox account ownership and check your voter eligibility.
+  </p>
+  <div class="card">
+    <form id="verifyForm">
+      <label for="robloxUsername">Roblox Username</label>
+      <input id="robloxUsername" required
+        placeholder="Enter your Roblox username">
+      <button class="action" type="submit">
+        VERIFY ROBLOX ACCOUNT
+      </button>
+    </form>
+    <div id="message" role="status"></div>
+    <p class="muted">
+      Account ownership must be verified using a temporary
+      profile-description code. Username lookup alone is insufficient.
+    </p>
+  </div>
+</section>
+
+<section id="results">
+  <h2 class="section-title">Election Results</h2>
+  <p class="muted">Official results will be published by LPR.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Unofficial Results</h3>
+      <p class="muted">Awaiting publication.</p>
+    </div>
+    <div class="card">
+      <h3>Official Results</h3>
+      <p class="muted">Awaiting official announcement.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About LPR</h2>
+  <p class="muted">
+    Lembaga Pilihan Raya Malaysia (LPR) is the organisation
+    responsible for administering the VotePulse election platform.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo" style="color:white">VotePulse</div>
+  <p>Your Vote. Your Voice. Your Future.</p>
+  <p>© Lembaga Pilihan Raya Malaysia 2026. All Rights Reserved.</p>
+  <a href="/admin/login" style="color:white">Administrator Portal</a>
+</footer>
+
+<script>
+// Demo countdown. Configure the actual election schedule
+// through the secure administrator backend.
+const electionDate = null;
+
+function updateCountdown() {
+  const el = document.getElementById("countdown");
+  if (!electionDate) {
+    el.textContent = "Election date to be announced";
+    return;
+  }
+  const distance = new Date(electionDate).getTime() - Date.now();
+  if (distance <= 0) {
+    el.textContent = "Election schedule requires an update";
+    return;
+  }
+  const d = Math.floor(distance / 86400000);
+  const h = Math.floor(distance / 3600000) % 24;
+  const m = Math.floor(distance / 60000) % 60;
+  const s = Math.floor(distance / 1000) % 60;
+  el.textContent = `${d} Days ${h} Hours ${m} Minutes ${s} Seconds`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Demo form only. Never treat this as actual verification.
+document.getElementById("verifyForm").addEventListener("submit", e => {
+  e.preventDefault();
+  document.getElementById("message").textContent =
+    "Verification service is not configured. Please try again later.";
+});
+</script>
+</body>
+</html>
